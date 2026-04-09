@@ -1,0 +1,307 @@
+/* ============================================
+   GENERAL STYLES - Applied to ALL elements
+   ============================================ */
+
+/* 
+   The asterisk (*) is a universal selector that targets EVERY element on the page.
+   This is often used to "reset" default browser styles.
+*/
+* {
+    /* margin: creates space OUTSIDE an element (between it and other elements) */
+    margin: 0;
+    /* padding: creates space INSIDE an element (between content and border) */
+    padding: 0;
+    /* box-sizing: border-box makes padding & border part of the element's total width/height */
+    box-sizing: border-box;
+}
+
+body {
+    /* font-family: specifies which fonts to use. These are "fallback" fonts - 
+       if Segoe UI isn't available, it tries the next one */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* line-height: controls space between lines of text (1.6 = 160% of font size) */
+    line-height: 1.6;
+    /* color: sets the default text color for the entire page */
+    color: #333;
+    /* background: linear-gradient() creates a smooth color transition at an angle (135deg) */
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    /* min-height: 100vh ensures the body is at least 100% of the viewport height (vh = viewport height) */
+    min-height: 100vh;
+}
+
+/* ============================================
+   HEADER AND NAVIGATION
+   ============================================ */
+
+header {
+    /* Gradient background with two colors transitioning from purple to magenta */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 1.5rem 0;
+    /* box-shadow: creates a subtle shadow below the header to make it "pop" */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    /* position: sticky keeps the header at the top when scrolling down */
+    position: sticky;
+    top: 0;
+    /* z-index: controls which element appears on top (higher numbers go in front) */
+    z-index: 100;
+}
+
+/* The nav element contains navigation links. We target the ul (unordered list) inside it */
+nav ul {
+    /* list-style: none removes the default bullet points from the list */
+    list-style: none;
+    /* display: flex enables flexbox layout - items arrange in a row */
+    display: flex;
+    /* justify-content: center centers items horizontally */
+    justify-content: center;
+    /* gap: creates equal spacing between flex items */
+    gap: 2rem;
+    /* flex-wrap: wrap allows items to wrap to next line on small screens */
+    flex-wrap: wrap;
+}
+
+/* Style the anchor tags (links) inside the nav */
+nav a {
+    color: white;
+    text-decoration: none; /* Removes the underline from links */
+    font-weight: 600; /* Makes text bolder (600 = semi-bold) */
+    font-size: 1.1rem; /* rem = relative to root font size, responsive sizing */
+    /* transition: smoothly animates changes over 0.3 seconds */
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem; /* Internal spacing for the link */
+    border-radius: 4px; /* Slightly rounded corners */
+}
+
+/* The :hover pseudo-class applies styles when user hovers with mouse */
+nav a:hover {
+    /* rgba with alpha channel (0.2) creates semi-transparent white */
+    background: rgba(255, 255, 255, 0.2);
+    /* transform: translateY moves element up by 2px for a "lifting" effect */
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   MAIN CONTENT AREA
+   ============================================ */
+
+main {
+    /* max-width: limits the content to 900px wide, keeping text readable */
+    max-width: 900px;
+    /* margin: 2rem auto centers the main element and adds space above/below */
+    margin: 2rem auto;
+    padding: 0 1.5rem; /* Space on left/right sides */
+}
+
+/* Style all section elements within main */
+section {
+    background: white; /* Bright background for content areas */
+    margin-bottom: 2rem; /* Space between sections */
+    padding: 2.5rem; /* Internal spacing from content to edge */
+    border-radius: 8px; /* Rounded corners */
+    /* box-shadow: creates depth by adding a subtle shadow */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    /* transition: applies smooth animation to transform and box-shadow properties */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* When hovering over a section, it lifts up and shadow gets more prominent */
+section:hover {
+    transform: translateY(-5px); /* Moves section up by 5px */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); /* Larger, darker shadow */
+}
+
+/* ============================================
+   TYPOGRAPHY (Text Styling)
+   ============================================ */
+
+/* h1 is the largest, most important heading */
+h1 {
+    font-size: 2.5rem; /* 2.5x the base font size */
+    color: #667eea; /* Purple color */
+    margin-bottom: 1rem; /* Space below the heading */
+    font-weight: 700; /* Very bold (700 = bold) */
+}
+
+/* h2 is a secondary heading, smaller than h1 */
+h2 {
+    font-size: 1.8rem;
+    color: #764ba2; /* Different shade of purple */
+    margin-bottom: 0.8rem;
+    font-weight: 600; /* Semi-bold */
+}
+
+/* Style all paragraph text */
+p {
+    margin-bottom: 0.8rem; /* Space between paragraphs */
+    font-size: 1.05rem; /* Slightly larger than default */
+    color: #555; /* Dark gray for readability */
+}
+
+/* ============================================
+   SECTION-SPECIFIC STYLES
+   ============================================ */
+
+/* Target the About section by its ID using the # selector */
+#about {
+    /* Subtle gradient background - numbers like "15" at end create transparency */
+    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+    /* border-left: creates a solid line on the left side */
+    border-left: 5px solid #667eea;
+}
+
+#about h1 {
+    /* margin-top: 0 removes default margin to align properly */
+    margin-top: 0;
+}
+
+/* Experience section - target by ID */
+#experience {
+    background: linear-gradient(135deg, #f093fb15 0%, #f5576c15 100%);
+    border-left: 5px solid #f5576c;
+}
+
+/* Style article elements inside experience - articles are semantic elements for content blocks */
+#experience article {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    /* border-bottom: adds a line between items */
+    border-bottom: 1px solid #eee;
+}
+
+/* :last-child targets the final article to remove its bottom border */
+#experience article:last-child {
+    border-bottom: none;
+}
+
+#experience h2 {
+    color: #f5576c;
+}
+
+/* :nth-child(n) targets the nth element. Here, select the 2nd child (the date) */
+#experience p:nth-child(2) {
+    font-weight: 600;
+    color: #f5576c;
+}
+
+/* Qualifications section */
+#qualifications {
+    background: linear-gradient(135deg, #4facfe15 0%, #00f2fe15 100%);
+    border-left: 5px solid #00f2fe;
+}
+
+#qualifications h2 {
+    color: #00f2fe;
+}
+
+/* Projects section */
+#projects {
+    background: linear-gradient(135deg, #43e97b15 0%, #38f9d715 100%);
+    border-left: 5px solid #38f9d7;
+}
+
+#projects h2 {
+    color: #38f9d7;
+}
+
+/* Remove bullet points from the project list */
+#projects ul {
+    list-style: none;
+}
+
+/* Style each project item (list item) */
+#projects li {
+    background: white; /* White background for each item */
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    border-radius: 6px;
+    border-left: 4px solid #38f9d7; /* Colored accent on left */
+    transition: all 0.3s ease; /* Smooth animation on hover */
+    font-weight: 500;
+}
+
+/* Hover effect for project items */
+#projects li:hover {
+    background: #f8f9fa; /* Slightly different background */
+    transform: translateX(10px); /* Slide to the right */
+    /* Box shadow with the gradient color shows depth */
+    box-shadow: 0 2px 10px rgba(56, 249, 215, 0.2);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+footer {
+    background: #333; /* Dark background */
+    color: white;
+    text-align: center; /* Center the text horizontally */
+    padding: 2rem;
+    margin-top: 3rem; /* Large space above footer */
+}
+
+footer p {
+    color: white;
+    margin: 0; /* Remove default paragraph margin */
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - Media Queries
+   
+   Media queries allow us to change styles based on screen size.
+   This makes the site look good on phones, tablets, and desktops.
+   ============================================ */
+
+/* For screens 768px wide or smaller (like tablets) */
+@media (max-width: 768px) {
+    nav ul {
+        gap: 1rem; /* Reduce gap between nav items */
+    }
+
+    nav a {
+        font-size: 1rem; /* Smaller text */
+        padding: 0.4rem 0.8rem; /* Less internal spacing */
+    }
+
+    h1 {
+        font-size: 2rem; /* Smaller headings */
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    section {
+        padding: 1.5rem; /* Less internal padding */
+        margin-bottom: 1.5rem;
+    }
+
+    main {
+        margin: 1rem auto;
+        padding: 0 1rem;
+    }
+}
+
+/* For screens 480px wide or smaller (like phones) */
+@media (max-width: 480px) {
+    /* Stack navigation items vertically instead of horizontally */
+    nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    h1 {
+        font-size: 1.5rem; /* Very small headings on mobile */
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+
+    section {
+        padding: 1.2rem; /* Minimal padding on mobile */
+    }
+
+    #projects li {
+        padding: 1rem;
+    }
+}

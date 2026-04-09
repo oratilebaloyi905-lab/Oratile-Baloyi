@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!-- 
+    DOCTYPE tells the browser this is an HTML5 document.
+    <!DOCTYPE html> is the standard for modern web pages.
+-->
+
+<!-- 
+    The <html> element is the root container for all content.
+    lang="en" tells search engines and screen readers this page is in English.
+-->
+<html lang="en">
+<head>
+    <!-- 
+        <head> contains metadata (information ABOUT the page) that doesn't display on screen.
+        This includes character encoding, viewport settings, title, and links to external files.
+    -->
+    
+    <!-- 
+        <meta charset="UTF-8"> specifies character encoding.
+        UTF-8 supports all international characters and symbols correctly.
+    -->
+    <meta charset="UTF-8">
+    
+    <!-- 
+        <meta name="viewport"> is CRITICAL for mobile responsiveness.
+        - width=device-width: makes page width match the device screen width
+        - initial-scale=1.0: sets initial zoom level to 100%
+        Without this, mobile browsers may zoom out and make text unreadable.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- <title> appears in the browser tab and is important for SEO -->
+    <title>Ora</title>
+    
+    <!-- 
+        <link> tags link external files to the HTML.
+        rel="stylesheet" indicates this is a CSS stylesheet.
+        href="./style.css" is the path to the CSS file (. means current folder).
+    -->
+    <link rel="stylesheet" href="./style.css">
+    
+    <!-- <script> loads external JavaScript files (used for interactivity) -->
+    <script src="./script.js"></script>
+</head>
+<body>
+    <!-- 
+        <body> contains all content visible to users (text, images, links, etc).
+    -->
+    
+    <!-- 
+        <header> is a SEMANTIC element representing introductory content or navigation.
+        Semantic elements have meaningful names that describe their purpose to browsers and developers.
+    -->
+    <header>
+        <!-- 
+            <nav> is a semantic element specifically for navigation links.
+            It helps organize the page structure and improve accessibility.
+        -->
+        <nav>
+            <!-- 
+                <ul> means "unordered list" - items appear as bullet points by default.
+                (We remove bullets with CSS: list-style: none;)
+            -->
+            <ul>
+                <!-- 
+                    <li> means "list item" - each item goes in its own <li>.
+                    <a> creates a link. href="#about" links to the element with id="about"
+                    (# means "on this page")
+                -->
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#qualifications">Qualifications</a></li>
+                <li><a href="#projects">Projects</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 
+        <main> is a semantic element that wraps the main content of the page.
+        There should only be ONE <main> element per page.
+    -->
+    <main>
+        <!-- 
+            <section> is a semantic element for grouping related content.
+            id="about" creates an identifier so we can:
+            1. Link to this section (see href="#about" in nav above)
+            2. Target it with CSS using #about selector
+        -->
+        <section id="about">
+            <!-- <h1> is the most important heading - use only ONE per page -->
+            <h1>Oratile</h1>
+            <!-- <p> is a paragraph of text -->
+            <p>Hi. My name is Oratile.</p>
+        </section>
+
+        <!-- Experience section with unique id for linking and CSS styling -->
+        <section id="experience">
+            <!-- 
+                <article> is a semantic element for content that could stand alone
+                (like a blog post, news article, or resume entry).
+                Use <article> when content is independently meaningful.
+            -->
+            <article>
+                <h2>Electrical & Computer Engineering student</h2>
+                <!-- <p> can appear multiple times in a section -->
+                <p>2026 - Present</p>
+                <p>Getting my Bachelor's Degree</p>
+            </article>
+        </section>
+
+        <!-- 
+            Regular <section> without id attribute - used when we don't need 
+            specific styling or linking. Could use same id or should be 
+            restructured to have a meaningful identifier.
+        -->
+        <section>
+            <h2>Student</h2>
+            <p>2026 - Present</p>
+        </section>
+
+        <!-- Qualifications section with id for targeting -->
+        <section id="qualifications">
+            <h2>Certifications</h2>
+            <p>Electrical & Computer Engineering student</p>
+        </section>
+
+        <!-- 
+            Projects section - uses a list to organize multiple items.
+            The CSS removes the bullet points and styles them as cards.
+        -->
+        <section id="projects">
+            <!-- <ul> is an unordered list (bullet points) -->
+            <ul>
+                <!-- Each project is a list item -->
+                <li>The Hive</li>
+                <li>Banking Platform</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- 
+        <footer> is a semantic element for footer content (copyright, links, contact, etc).
+        Usually appears at the bottom of the page.
+    -->
+    <footer>
+        <p>Copyright (C) - Oratile</p>
+    </footer>   
+</body>
+</html>
